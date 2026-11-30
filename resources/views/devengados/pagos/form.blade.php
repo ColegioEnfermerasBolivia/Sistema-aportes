@@ -126,7 +126,7 @@
                         Pago total (Bs)
                     </label>
                     <div class="relative">
-                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-medium text-gray-400">Bs</span>
+                        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-medium text-gray-400 ml-1">Bs</span>
                         <input type="number" id="monto_total" name="monto_total" x-model="montoTotal" min="0.01" step="0.01" required
                             placeholder="0.00"
                             class="w-full rounded-xl border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#1a34c9] focus:ring-2 focus:ring-[#1a34c9]/10">
@@ -348,7 +348,7 @@
                 this.buscando = true;
                 try {
                     const respuesta = await fetch(
-                        '{{ route('devengados.buscar-afiliada') }}?buscar=' + encodeURIComponent(valor),
+                        "{{ route('devengados.buscar-afiliada') }}?buscar=" + encodeURIComponent(valor),
                         { headers: { Accept: 'application/json' } }
                     );
                     const datos = await respuesta.json();
@@ -380,7 +380,7 @@
 
                 try {
                     const respuesta = await fetch(
-                        '{{ route('devengados.buscar-afiliada') }}?afiliado_id=' + encodeURIComponent(id),
+                        "{{ route('devengados.buscar-afiliada') }}?afiliado_id=" + encodeURIComponent(id),
                         { headers: { Accept: 'application/json' } }
                     );
                     const datos = await respuesta.json();

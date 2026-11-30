@@ -11,15 +11,23 @@ class Colegio extends Model
     protected $table = 'colegios';
 
     const CREATED_AT = 'creado_en';
+
     const UPDATED_AT = 'actualizado_en';
 
     protected $fillable = [
         'nombre',
         'codigo',
         'tipo',
+        'departamento_id',
         'colegio_padre_id',
         'estado',
     ];
+
+    /** @return BelongsTo<Departamento, $this> */
+    public function departamento(): BelongsTo
+    {
+        return $this->belongsTo(Departamento::class);
+    }
 
     /**@return BelongsTo<Colegio, $this> */
     public function padre(): BelongsTo
@@ -54,8 +62,8 @@ class Colegio extends Model
     }
 
     /**
- * Transferencias en las que este colegio es el origen.
- */
+     * Transferencias en las que este colegio es el origen.
+     */
     public function transferenciasOrigen(): HasMany
     {
         return $this->hasMany(

@@ -63,7 +63,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="mb-2 block text-sm font-medium text-gray-700">Departamento</label>
+                            <label class="mb-2 block text-sm font-medium text-gray-700">Departamento del colegio</label>
                             <select :name="`formaciones[${index}][departamento_id]`" x-model="formacion.departamento_id" required class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-3 text-sm">
                                 <option value="">Seleccione un departamento</option>
                                 @foreach ($departamentosOperables as $departamento)

@@ -5,6 +5,7 @@ namespace Tests\Concerns;
 use App\Models\Afiliado;
 use App\Models\Aporte;
 use App\Models\Colegio;
+use App\Models\Departamento;
 use App\Models\LoteVerificacion;
 use App\Models\Pago;
 use App\Models\Saldo;
@@ -22,7 +23,9 @@ use Illuminate\Testing\TestResponse;
 trait BuildsLoteScenarios
 {
     private int $scenarioSequence = 0;
+
     private mixed $scenarioRegistrar = null;
+
     private mixed $scenarioReviewer = null;
 
     private function persist(Model $model, array $attributes): Model
@@ -38,6 +41,10 @@ trait BuildsLoteScenarios
             'nombre' => "Colegio {$codigo}",
             'codigo' => $codigo,
             'tipo' => 'DEPARTAMENTAL',
+            'departamento_id' => Departamento::query()->firstOrCreate(
+                ['codigo' => 'TST'],
+                ['nombre' => 'Departamento de prueba']
+            )->id,
             'estado' => 'ACTIVO',
         ]);
     }

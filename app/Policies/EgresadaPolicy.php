@@ -2,12 +2,10 @@
 
 namespace App\Policies;
 
-use App\Models\Departamento;
 use App\Models\Colegio;
 use App\Models\Egresada;
 use App\Models\EgresadaFormacion;
 use App\Models\Usuario;
-use Illuminate\Support\Str;
 
 class EgresadaPolicy
 {
@@ -35,13 +33,13 @@ class EgresadaPolicy
     public function update(Usuario $usuario, Egresada $egresada): bool
     {
         return $this->viewAny($usuario)
-            && !$egresada->estaConvertida();
+            && ! $egresada->estaConvertida();
     }
 
     public function convert(Usuario $usuario, Egresada $egresada): bool
     {
         return $this->viewAny($usuario)
-            && !$egresada->estaConvertida();
+            && ! $egresada->estaConvertida();
     }
 
     public function convertToCollege(
@@ -82,7 +80,7 @@ class EgresadaPolicy
             return true;
         }
 
-        if (!in_array($usuario->rol?->nombre, ['ADMIN', 'USUARIO'], true)) {
+        if (! in_array($usuario->rol?->nombre, ['ADMIN', 'USUARIO'], true)) {
             return false;
         }
 
@@ -106,51 +104,13 @@ class EgresadaPolicy
         Usuario $usuario,
         int $departamentoId
     ): bool {
-        $colegio = $usuario->colegio;
-
-        if ($colegio?->tipo === 'REGIONAL') {
-            $colegio = $colegio->padre;
-        }
-
-        if ($colegio?->tipo !== 'DEPARTAMENTAL') {
+        if ($usuario->colegio_id === null) {
             return false;
         }
 
-        $prefijo = 'Colegio Departamental de ';
+        $departamentoAutorizado = $usuario->colegio?->departamento_id;
 
-        if (!Str::startsWith(
-            Str::lower($colegio->nombre),
-            Str::lower($prefijo)
-        )) {
-            return false;
-        }
-
-        $nombreDepartamento = $this->normalizarNombre(
-            trim(Str::substr($colegio->nombre, strlen($prefijo)))
-        );
-
-        if ($nombreDepartamento === '') {
-            return false;
-        }
-
-        return Departamento::query()
-            ->get(['id', 'nombre'])
-            ->contains(function (Departamento $departamento) use (
-                $departamentoId,
-                $nombreDepartamento
-            ): bool {
-                return (int) $departamento->id === $departamentoId
-                    && $this->normalizarNombre($departamento->nombre)
-                        === $nombreDepartamento;
-            });
-    }
-
-    private function normalizarNombre(string $nombre): string
-    {
-        return Str::upper(
-            Str::ascii(
-                preg_replace('/\s+/u', ' ', trim($nombre)) ?? ''
-            )
-        );
+        return $departamentoAutorizado !== null
+            && (int) $departamentoAutorizado === $departamentoId;
     }
 }

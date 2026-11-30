@@ -233,7 +233,7 @@
         </div>
 
         {{-- TABLA --}}
-        <div class="max-h-150 overflow-y-auto overflow-x-auto">
+        <div class="max-h-[60vh] overflow-y-auto overflow-x-auto">
             <table class="min-w-300 w-full">
                 <thead class="border-b-1 border-[#1a34c9] bg-[#4f588a]/10 text-xs uppercase tracking-wide text-[#1a34c9]">
                     <tr>

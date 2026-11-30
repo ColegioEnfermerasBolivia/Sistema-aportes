@@ -7,6 +7,7 @@ use App\Models\DevengadoLote;
 use App\Models\DevengadoPago;
 use App\Models\DevengadoPeriodo;
 use App\Models\Egresada;
+use App\Models\EgresadaFormacion;
 use App\Models\LoteVerificacion;
 use App\Models\Pago;
 use App\Models\Universidad;
@@ -46,6 +47,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(DevengadoPeriodo::class, DevengadoPeriodoPolicy::class);
         Gate::policy(DevengadoPago::class, DevengadoPagoPolicy::class);
         Gate::policy(Egresada::class, EgresadaPolicy::class);
+        Gate::policy(EgresadaFormacion::class, EgresadaPolicy::class);
         Gate::policy(Universidad::class, UniversidadPolicy::class);
     }
 }

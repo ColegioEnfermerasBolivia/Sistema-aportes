@@ -10,6 +10,7 @@ class Departamento extends Model
     protected $table = 'departamentos';
 
     const CREATED_AT = 'creado_en';
+
     const UPDATED_AT = 'actualizado_en';
 
     protected $fillable = [
@@ -23,5 +24,10 @@ class Departamento extends Model
             EgresadaFormacion::class,
             'departamento_id'
         );
+    }
+
+    public function colegios(): HasMany
+    {
+        return $this->hasMany(Colegio::class, 'departamento_id');
     }
 }

@@ -53,7 +53,7 @@
                             <td class="px-5 py-4">
                                 <input name="asignaciones[{{ $item->id }}]" type="number" min="0.01"
                                     max="{{ number_format($pendiente / 100, 2, '.', '') }}" step="0.01" placeholder="0.00"
-                                    class="w-32 rounded-lg border-gray-300 text-sm">
+                                    class="w-32 rounded-lg border-gray-300 text-sm p-x-1">
                             </td>
                         </tr>
                     @empty
