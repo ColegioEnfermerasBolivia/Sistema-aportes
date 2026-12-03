@@ -174,7 +174,7 @@
                 </div>
             @else
                 {{-- SIN LOTE ACTUAL --}}
-                <div class="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white">
+                <div class="flex min-h-105 items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-white">
                     <div class="max-w-md px-6 py-12 text-center">
                         <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
                             <svg
@@ -219,7 +219,7 @@
 
             {{-- TABLA --}}
             <div class="max-h-[70vh] overflow-auto rounded-xl border border-gray-200 bg-white">
-                <table class="min-w-[1200px] w-full">
+                <table class="min-w-300 w-full">
                     <thead class="border-b-2 border-[#1a34c9] bg-[#4f588a]/10 text-xs uppercase tracking-wide text-[#1a34c9]">
                         <tr>
                             <th class="sticky top-0 z-10 px-5 py-4 text-left text-sm font-semibold text-gray-800">
@@ -498,7 +498,7 @@
 
                 try {
                     const response = await fetch(
-                        '{{ route('lotes.preview-aportes', '__LOTE__') }}'
+                        "{{ route('lotes.preview-aportes', '__LOTE__') }}"
                             .replace('__LOTE__', this.loteSeleccionadoId),
                         {
                             method: 'POST',
@@ -637,7 +637,7 @@
 
                 try {
                     const response = await fetch(
-                        '{{ route('lotes.confirmar-aportes', '__LOTE__') }}'
+                        "{{ route('lotes.confirmar-aportes', '__LOTE__') }}"
                             .replace('__LOTE__', this.loteSeleccionadoId),
                         {
                             method: 'POST',

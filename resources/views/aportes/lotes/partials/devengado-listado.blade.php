@@ -4,7 +4,7 @@
         <p class="mt-1 text-sm text-gray-500">Lotes de regularización del mismo colegio y período que los lotes ordinarios.</p>
     </div>
     <div class="max-h-[60vh] overflow-auto">
-        <table class="min-w-[900px] w-full text-left text-sm">
+        <table class="min-w-225 w-full text-left text-sm">
             <thead class="sticky top-0 z-10 bg-gray-50 text-xs uppercase tracking-wide text-gray-600 shadow-[inset_0_-1px_0_#e5e7eb]">
                 <tr>
                     <th class="px-5 py-3">Código</th>

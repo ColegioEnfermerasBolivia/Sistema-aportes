@@ -158,7 +158,7 @@
             </div>
 
             <div class="max-h-[42vh] overflow-auto rounded-xl border border-gray-200 bg-white">
-                <table class="min-w-[900px] w-full text-center text-sm">
+                <table class="min-w-225 w-full text-center text-sm">
                     <thead class="sticky top-0 z-10 bg-gray-50 text-xs font-semibold uppercase text-gray-600 shadow-[inset_0_-1px_0_#e5e7eb]">
                         <tr>
                             <th class="sticky left-0 bg-gray-50 px-3 py-3">Gestión</th>

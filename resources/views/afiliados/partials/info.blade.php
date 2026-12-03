@@ -652,7 +652,7 @@
             x-show="laboralModal"
             x-cloak
             x-transition.opacity.duration.200ms
-            class="fixed inset-0 z-[10000] flex items-center justify-center
+            class="fixed inset-0 z-10000 flex items-center justify-center
                    bg-gray-900/55 px-4 py-6
                    backdrop-blur-[3px]"
         >
@@ -669,7 +669,7 @@
                        overflow-hidden
                        rounded-2xl
                        border border-gray-200
-                       border-t-[4px] border-t-[#1a34c9]
+                       border-t-4 border-t-[#1a34c9]
                        bg-white
                        shadow-[0_25px_60px_rgba(0,0,0,0.25)]"
             >
@@ -910,7 +910,7 @@
             x-show="academicaModal"
             x-cloak
             x-transition.opacity.duration.200ms
-            class="fixed inset-0 z-[10000] flex items-center justify-center
+            class="fixed inset-0 z-10000 flex items-center justify-center
                    bg-gray-900/55 px-4 py-6
                    backdrop-blur-[3px]"
         >
@@ -928,7 +928,7 @@
                        overflow-hidden
                        rounded-2xl
                        border border-gray-200
-                       border-t-[4px] border-t-[#1a34c9]
+                       border-t-4 border-t-[#1a34c9]
                        bg-white
                        shadow-[0_25px_60px_rgba(0,0,0,0.25)]"
             >

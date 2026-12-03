@@ -106,7 +106,7 @@
 
         {{-- TABLA --}}
         <div class="min-h-0 flex-1 overflow-auto">
-            <table class="min-w-[1250px] w-full text-left text-sm">
+            <table class="min-w-312.5 w-full text-left text-sm">
                 <thead class="sticky top-0 z-10 bg-gray-100 text-xs uppercase tracking-wide text-gray-600">
                     <tr>
                         <th class="px-4 py-3">Fila</th>

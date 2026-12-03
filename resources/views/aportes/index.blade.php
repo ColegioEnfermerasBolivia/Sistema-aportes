@@ -191,7 +191,7 @@
                             Último aporte 
                         </th>
                         <th class="whitespace-nowrap px-5 py-4 text-center">
-                            Saldo disponible
+                            Saldo
                         </th>
                         <th class="whitespace-nowrap px-5 py-4 text-center">
                             Gestión

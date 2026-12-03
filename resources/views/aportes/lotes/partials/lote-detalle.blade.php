@@ -211,7 +211,7 @@
         </div>
 
         <div class="max-h-[60vh] overflow-auto rounded-xl border border-gray-200">
-            <table class="w-full min-w-[900px] text-sm">
+            <table class="w-full min-w-225 text-sm">
                 <thead class="sticky top-0 z-10 bg-gray-50 px-4 py-3 text-left font-semibold text-gray-600 shadow-[inset_0_-1px_0_#e5e7eb]">
                     <tr>
                         <th class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">

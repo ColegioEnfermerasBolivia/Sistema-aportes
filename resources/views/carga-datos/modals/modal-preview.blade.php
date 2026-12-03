@@ -71,7 +71,7 @@
 
                 {{-- Tabla --}}
                 <div class="max-h-[55vh] overflow-auto rounded-xl border border-gray-200">
-                    <table class="min-w-[900px] w-full divide-y divide-gray-200">
+                    <table class="min-w-225 w-full divide-y divide-gray-200">
                         <thead class="sticky top-0 bg-gray-50">
                             <tr>
                                 <th class="px-3 py-3 text-left text-xs font-semibold uppercase text-gray-500">

@@ -235,7 +235,7 @@
         {{-- TABLA --}}
         <div class="max-h-[60vh] overflow-y-auto overflow-x-auto">
             <table class="min-w-300 w-full">
-                <thead class="border-b-1 border-[#1a34c9] bg-[#4f588a]/10 text-xs uppercase tracking-wide text-[#1a34c9]">
+                <thead class= "border-b border-[#1a34c9] bg-[#4f588a]/10 text-xs uppercase tracking-wide text-[#1a34c9]">
                     <tr>
                         <th class="sticky top-0 z-10 bg-[#edeef3] px-6 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-500 shadow-[inset_0_-2px_0_#1a34c9]">
                             Registro departamental

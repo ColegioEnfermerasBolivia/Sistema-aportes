@@ -133,9 +133,11 @@
         </div>
     </div>
 
+    
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
-        document.getElementById('forgot-password').addEventListener('click', (event) => {
+        document.getElementById('forgot-password')?.addEventListener('click', (event) => {
             event.preventDefault();
 
             Swal.fire({
@@ -145,15 +147,18 @@
                 confirmButtonText: 'Aceptar',
             });
         });
+    </script>
 
-        @if (session('login_error'))
+    @if (session('login_error'))
+        <script>
             Swal.fire({
                 icon: 'error',
                 title: 'Credenciales incorrectas',
                 text: 'Verifica tu usuario y contraseña e inténtalo nuevamente.',
                 confirmButtonText: 'Aceptar',
             });
-        @endif
-    </script>
+        </script>
+    @endif
+
 </body>
 </html>
