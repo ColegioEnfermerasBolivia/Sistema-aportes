@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ExcelSafe;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -57,20 +58,20 @@ class EgresadasExport implements FromQuery, WithHeadings, WithMapping
 
         return $formaciones
             ->map(fn ($formacion): array => [
-                $egresada->ci,
-                $egresada->nombres,
-                $egresada->apellidos,
-                $egresada->celular,
-                $convertida ? 'AFILIADA' : 'PENDIENTE',
-                $afiliado?->registro_departamental,
-                $afiliado?->matricula_profesional,
-                $afiliado?->colegio?->nombre,
-                $formacion?->universidad?->nombre,
-                $formacion?->departamento?->nombre,
-                $formacion?->carrera,
-                $formacion?->fecha_egreso?->format('d/m/Y'),
-                $formacion?->estado_titulacion,
-                $formacion?->numero_titulo,
+                ExcelSafe::text($egresada->ci),
+                ExcelSafe::text($egresada->nombres),
+                ExcelSafe::text($egresada->apellidos),
+                ExcelSafe::text($egresada->celular),
+                ExcelSafe::text($convertida ? 'AFILIADA' : 'PENDIENTE'),
+                ExcelSafe::text($afiliado?->registro_departamental),
+                ExcelSafe::text($afiliado?->matricula_profesional),
+                ExcelSafe::text($afiliado?->colegio?->nombre),
+                ExcelSafe::text($formacion?->universidad?->nombre),
+                ExcelSafe::text($formacion?->departamento?->nombre),
+                ExcelSafe::text($formacion?->carrera),
+                ExcelSafe::text($formacion?->fecha_egreso?->format('d/m/Y')),
+                ExcelSafe::text($formacion?->estado_titulacion),
+                ExcelSafe::text($formacion?->numero_titulo),
             ])
             ->all();
     }

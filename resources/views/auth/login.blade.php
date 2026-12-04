@@ -133,32 +133,11 @@
         </div>
     </div>
 
-    
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    <script>
-        document.getElementById('forgot-password')?.addEventListener('click', (event) => {
-            event.preventDefault();
-
-            Swal.fire({
-                icon: 'info',
-                title: '¿Olvidaste tu contraseña?',
-                text: 'Comunícate con el administrador.',
-                confirmButtonText: 'Aceptar',
-            });
-        });
-    </script>
-
-    @if (session('login_error'))
-        <script>
-            Swal.fire({
-                icon: 'error',
-                title: 'Credenciales incorrectas',
-                text: 'Verifica tu usuario y contraseña e inténtalo nuevamente.',
-                confirmButtonText: 'Aceptar',
-            });
-        </script>
-    @endif
+    <div
+        id="login-error-alert"
+        data-active="{{ session('login_error') ? '1' : '0' }}"
+        hidden>
+    </div>
 
 </body>
 </html>

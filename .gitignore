@@ -1,8 +1,5 @@
 *.log
 .DS_Store
-.env
-.env.backup
-.env.production
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -25,4 +22,5 @@ Thumbs.db
 .phpunit.xml
 .phpstan.neon
 respaldo-binlog/
-.env.ensayo
+.env*
+!.env.example

@@ -8,6 +8,7 @@ use App\Models\Rol;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Services\AuditoriaService;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -354,6 +355,9 @@ class UsuarioController extends Controller
         $usuario->debe_cambiar_password = true;
 
         $usuario->save();
+        DB::table('sessions')
+            ->where('user_id', $usuario->id)
+            ->delete();
 
         $this->auditoria->registrar(
             auth()->id(),

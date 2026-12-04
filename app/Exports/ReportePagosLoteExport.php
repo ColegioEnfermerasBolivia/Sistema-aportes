@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ExcelSafe;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithEvents;
@@ -85,8 +86,8 @@ class ReportePagosLoteExport implements FromArray, WithColumnWidths, WithEvents
                 }
 
                 if ($numeroFilaExcel === $primeraFilaPago) {
-                    $datosFila[0] = $fila['aportante'];
-                    $datosFila[1] = $fila['ci'];
+                    $datosFila[0] = ExcelSafe::text($fila['aportante']);
+                    $datosFila[1] = ExcelSafe::text($fila['ci']);
                     $datosFila[15] = $fila['saldo_disponible'];
                 }
 

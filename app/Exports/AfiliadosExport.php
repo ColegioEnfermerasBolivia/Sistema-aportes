@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ExcelSafe;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -73,14 +74,14 @@ class AfiliadosExport implements
             ->implode(', ');
 
         return [
-            $afiliado->ci,
-            $afiliado->matricula_profesional,
-            $afiliado->registro_departamental,
-            $afiliado->apellidos,
-            $afiliado->nombres,
-            $afiliado->fecha_afiliacion?->format('d/m/Y'),
-            $afiliado->colegio?->nombre,
-            $especialidades ?: 'Sin especialidad',
+            ExcelSafe::text($afiliado->ci),
+            ExcelSafe::text($afiliado->matricula_profesional),
+            ExcelSafe::text($afiliado->registro_departamental),
+            ExcelSafe::text($afiliado->apellidos),
+            ExcelSafe::text($afiliado->nombres),
+            ExcelSafe::text($afiliado->fecha_afiliacion?->format('d/m/Y')),
+            ExcelSafe::text($afiliado->colegio?->nombre),
+            ExcelSafe::text($especialidades ?: 'Sin especialidad'),
         ];
     }
 

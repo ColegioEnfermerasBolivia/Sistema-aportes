@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 class EgresadaPolicyTest extends TestCase
 {
-    public function test_all_existing_roles_can_read_and_edit_egresadas(): void
+    public function test_all_existing_roles_can_read_but_only_central_roles_can_edit_unsaved_egresadas(): void
     {
         $policy = new EgresadaPolicy();
         $egresada = new Egresada();
@@ -23,8 +23,14 @@ class EgresadaPolicyTest extends TestCase
             $this->assertTrue($policy->viewAny($usuario));
             $this->assertTrue($policy->view($usuario, $egresada));
             $this->assertTrue($policy->create($usuario));
-            $this->assertTrue($policy->update($usuario, $egresada));
-            $this->assertTrue($policy->convert($usuario, $egresada));
+            $this->assertSame(
+                in_array($rol, ['SUPER ADMIN', 'ADMIN'], true),
+                $policy->update($usuario, $egresada)
+            );
+            $this->assertSame(
+                in_array($rol, ['SUPER ADMIN', 'ADMIN'], true),
+                $policy->convert($usuario, $egresada)
+            );
         }
 
         $this->assertFalse($policy->viewAny($this->usuario('OTRO')));

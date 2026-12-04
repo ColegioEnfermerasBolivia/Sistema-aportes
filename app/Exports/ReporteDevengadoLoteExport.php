@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ExcelSafe;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -30,7 +31,10 @@ class ReporteDevengadoLoteExport implements FromArray, WithColumnWidths, WithHea
     public function array(): array
     {
         return array_map(
-            fn (array $fila): array => array_values($fila),
+            fn (array $fila): array => array_map(
+                fn (mixed $value): mixed => ExcelSafe::text($value),
+                array_values($fila)
+            ),
             $this->filas
         );
     }

@@ -111,11 +111,8 @@
                 >
                     Cambiar contraseña →
                 </button>
-
             </form>
-
         </div>
     </div>
-
 </body>
 </html>

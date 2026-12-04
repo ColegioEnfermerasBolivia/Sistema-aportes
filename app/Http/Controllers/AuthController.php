@@ -6,6 +6,7 @@ use App\Models\LoginLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -94,6 +95,11 @@ class AuthController extends Controller
         $usuario->password = Hash::make($datos['password']);
         $usuario->debe_cambiar_password = false;
         $usuario->save();
+        DB::table('sessions')
+            ->where('user_id', $usuario->id)
+            ->where('id', '!=', $request->session()->getId())
+            ->delete();
+        $request->session()->regenerate();
 
         return redirect()->route('dashboard');
     }

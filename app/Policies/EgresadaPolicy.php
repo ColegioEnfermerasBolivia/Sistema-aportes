@@ -32,14 +32,30 @@ class EgresadaPolicy
 
     public function update(Usuario $usuario, Egresada $egresada): bool
     {
-        return $this->viewAny($usuario)
-            && ! $egresada->estaConvertida();
+        if ($egresada->estaConvertida()) {
+            return false;
+        }
+
+        if (in_array($usuario->rol?->nombre, ['SUPER ADMIN', 'ADMIN'], true)) {
+            return true;
+        }
+
+        return $usuario->rol?->nombre === 'USUARIO'
+            && $this->usuarioPerteneceAEgresada($usuario, $egresada);
     }
 
     public function convert(Usuario $usuario, Egresada $egresada): bool
     {
-        return $this->viewAny($usuario)
-            && ! $egresada->estaConvertida();
+        if ($egresada->estaConvertida()) {
+            return false;
+        }
+
+        if (in_array($usuario->rol?->nombre, ['SUPER ADMIN', 'ADMIN'], true)) {
+            return true;
+        }
+
+        return $usuario->rol?->nombre === 'USUARIO'
+            && $this->usuarioPerteneceAEgresada($usuario, $egresada);
     }
 
     public function convertToCollege(
@@ -112,5 +128,24 @@ class EgresadaPolicy
 
         return $departamentoAutorizado !== null
             && (int) $departamentoAutorizado === $departamentoId;
+    }
+
+    private function usuarioPerteneceAEgresada(
+        Usuario $usuario,
+        Egresada $egresada
+    ): bool {
+        if (! $egresada->exists || $usuario->colegio_id === null) {
+            return false;
+        }
+
+        $departamentoId = $usuario->colegio?->departamento_id;
+
+        if ($departamentoId === null) {
+            return false;
+        }
+
+        return $egresada->formaciones()
+            ->where('departamento_id', (int) $departamentoId)
+            ->exists();
     }
 }

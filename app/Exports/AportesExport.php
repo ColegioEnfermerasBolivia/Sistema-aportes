@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ExcelSafe;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -137,9 +138,9 @@ class AportesExport implements
 
             $fila = [
                 ++$this->numeroFila,
-                $afiliado->apellidos . ', ' . $afiliado->nombres,
-                $afiliado->ci,
-                $year,
+                ExcelSafe::text($afiliado->apellidos . ', ' . $afiliado->nombres),
+                ExcelSafe::text($afiliado->ci),
+                ExcelSafe::text($year),
             ];
 
             foreach ($this->meses as $numeroMes => $nombreMes) {
