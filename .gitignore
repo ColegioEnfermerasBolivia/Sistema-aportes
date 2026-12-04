@@ -24,3 +24,5 @@ Thumbs.db
 respaldo-binlog/
 .env*
 !.env.example
+# Informes internos de seguridad y QA
+QA-SECURITY-TEST-REPORT.md
