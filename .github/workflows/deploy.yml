@@ -1,0 +1,128 @@
+﻿name: Despliegue a ByetHost
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Construir y desplegar Laravel
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, zip, pdo_mysql
+          tools: composer
+
+      - name: Configurar pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.9
+          run_install: false
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Instalar dependencias frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar frontend
+        run: pnpm build
+
+      - name: Preparar estructura de despliegue
+        shell: bash
+        run: |
+          mkdir -p build/htdocs/app_core
+
+          rsync -a \
+            --exclude='.env*' \
+            --exclude='vendor/' \
+            --exclude='node_modules/' \
+            --exclude='public/build/' \
+            --exclude='storage/' \
+            --exclude='bootstrap/cache/' \
+            --exclude='deploy/' \
+            --exclude='build/' \
+            --exclude='respaldo/' \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            ./ build/htdocs/app_core/
+
+          mkdir -p build/htdocs/app_core/bootstrap/cache
+          mkdir -p build/htdocs/app_core/public/build
+          mkdir -p build/htdocs/build
+          mkdir -p build/htdocs/images
+
+          cp -a public/build/. build/htdocs/app_core/public/build/
+          cp -a public/build/. build/htdocs/build/
+          cp -a public/images/. build/htdocs/images/
+
+          cp .github/deploy/index.php build/htdocs/index.php
+          cp .github/deploy/htdocs.htaccess build/htdocs/.htaccess
+          cp .github/deploy/app_core.htaccess build/htdocs/app_core/.htaccess
+
+          cp public/favicon.ico build/htdocs/favicon.ico
+          cp public/robots.txt build/htdocs/robots.txt
+
+      - name: Instalar dependencias PHP de producción
+        run: |
+          composer install \
+            --working-dir=build/htdocs/app_core \
+            --no-dev \
+            --prefer-dist \
+            --no-interaction \
+            --optimize-autoloader
+
+      - name: Comprobar estructura generada
+        shell: bash
+        run: |
+          test -f build/htdocs/index.php
+          test -f build/htdocs/.htaccess
+          test -f build/htdocs/app_core/.htaccess
+          test -f build/htdocs/app_core/vendor/autoload.php
+          test -f build/htdocs/app_core/public/build/manifest.json
+          test -f build/htdocs/build/manifest.json
+          test -d build/htdocs/images
+
+          if find build/htdocs/app_core -maxdepth 1 -name '.env*' | grep -q .; then
+            echo "ERROR: Se detectó un archivo .env en el paquete."
+            exit 1
+          fi
+
+          echo "Estructura de despliegue verificada."
+
+      - name: Simular despliegue por FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: build/htdocs/
+          server-dir: htdocs/
+          dry-run: true
+          dangerous-clean-slate: false
+          log-level: verbose
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            app_core/.env*
+            app_core/storage/**
+            app_core.zip

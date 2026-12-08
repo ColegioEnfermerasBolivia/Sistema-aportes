@@ -26,3 +26,6 @@ respaldo-binlog/
 !.env.example
 # Informes internos de seguridad y QA
 QA-SECURITY-TEST-REPORT.md
+/deploy/
+/respaldo/
+/build/
