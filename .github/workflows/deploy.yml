@@ -154,7 +154,7 @@ jobs:
           port: 21
           local-dir: build/htdocs/
           server-dir: htdocs/
-          dry-run: true
+          dry-run: false
           dangerous-clean-slate: false
           log-level: verbose
           exclude: |
