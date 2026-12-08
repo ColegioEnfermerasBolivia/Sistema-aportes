@@ -106,6 +106,44 @@ jobs:
 
           echo "Estructura de despliegue verificada."
 
+      - name: Auditar archivos sensibles del paquete
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          PACKAGE="build/htdocs"
+
+          echo "Revisando archivos sensibles..."
+
+          if find "$PACKAGE" -type f \( \
+            -name '.env' -o \
+            -name '.env.*' -o \
+            -iname '*.sql' -o \
+            -iname '*.sql.gz' -o \
+            -iname '*.dump' -o \
+            -iname '*.bak' -o \
+            -iname '*.log' -o \
+            -iname 'id_rsa*' -o \
+            -iname 'id_ed25519*' -o \
+            -iname 'credentials.json' -o \
+            -iname 'secrets.json' \
+          \) -print -quit | grep -q .; then
+            echo "ERROR: Se encontraron archivos sensibles."
+            exit 1
+          fi
+
+          if [ -d "$PACKAGE/app_core/storage" ]; then
+            echo "ERROR: storage no debe incluirse en el paquete."
+            exit 1
+          fi
+
+          test -f "$PACKAGE/app_core/vendor/autoload.php"
+          test -f "$PACKAGE/app_core/public/build/manifest.json"
+          test -f "$PACKAGE/index.php"
+
+          echo "Auditoría completada correctamente."
+
+
       - name: Simular despliegue por FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
